@@ -13,24 +13,21 @@ st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
 
-    /* Main Background - Warm Cream */
     .stApp {
         background-color: #FDF6EE;
         color: #3D1E16;
         font-family: 'DM Sans', sans-serif;
     }
 
-    /* Hide default Streamlit header/footer */
     header {visibility: hidden;}
     footer {visibility: hidden;}
 
-    /* Typography */
     h1, h2, h3, .serif-title {
         font-family: 'Playfair Display', serif !important;
         color: #A83820 !important;
     }
 
-    /* Hero Arch Graphic (Recreated from PDF) */
+    /* Hero Arch Graphic */
     .hero-arch {
         width: 100%;
         max-width: 340px;
@@ -84,7 +81,6 @@ st.markdown("""
         right: -25%;
     }
 
-    /* Section Containers */
     .peach-banner {
         background-color: #FBE6D4;
         border-radius: 24px;
@@ -104,7 +100,6 @@ st.markdown("""
         color: #FDF6EE !important;
     }
 
-    /* Service Cards */
     .service-card {
         background-color: #FFFBF7;
         border: 1.5px solid #F2C9AE;
@@ -127,20 +122,30 @@ st.markdown("""
         margin-top: 0.4rem;
     }
 
-    /* Client Pill Cards */
-    .client-card {
-        background-color: #FBE6D4;
-        border-radius: 50px;
-        padding: 1.1rem 1.5rem;
-        text-align: center;
+    .work-card {
+        background-color: #FFFBF7;
+        border: 1.5px solid #F2C9AE;
+        border-radius: 18px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 4px 12px rgba(181, 61, 34, 0.05);
+    }
+    .work-brand {
         font-family: 'Playfair Display', serif;
-        font-size: 1.2rem;
-        font-weight: 600;
+        font-size: 1.3rem;
+        font-weight: 700;
         color: #8C2B15;
-        border: 1px solid #EBBFA0;
+        margin-bottom: 0.25rem;
+    }
+    .work-industry {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #B53D22;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.75rem;
     }
 
-    /* Custom Buttons */
     .stButton > button {
         background-color: #B53D22 !important;
         color: #FDF6EE !important;
@@ -148,13 +153,11 @@ st.markdown("""
         padding: 0.6rem 2rem !important;
         font-weight: 600 !important;
         border: none !important;
-        transition: background-color 0.2s ease !important;
     }
     .stButton > button:hover {
         background-color: #8E2C16 !important;
     }
 
-    /* Anchor Link Buttons */
     .cta-link {
         display: inline-block;
         background-color: #B53D22;
@@ -164,20 +167,20 @@ st.markdown("""
         border-radius: 50px;
         font-weight: 600;
         margin-top: 1rem;
-        transition: background-color 0.2s ease;
+        margin-right: 0.75rem;
     }
     .cta-link:hover {
         background-color: #8E2C16;
     }
-    .cta-link-light {
+
+    .sample-link {
         display: inline-block;
-        background-color: #FBE6D4;
-        color: #8E2C16 !important;
-        text-decoration: none;
-        padding: 0.75rem 2rem;
-        border-radius: 50px;
-        font-weight: 700;
-        margin-top: 1rem;
+        color: #B53D22 !important;
+        font-weight: 600;
+        text-decoration: underline;
+        margin-right: 1rem;
+        margin-top: 0.35rem;
+        font-size: 0.95rem;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -207,7 +210,11 @@ with col2:
         "See how your business benefits.</p>",
         unsafe_allow_html=True
     )
-    st.markdown('<a href="#about-me" class="cta-link">Learn More ↓</a>', unsafe_allow_html=True)
+    st.markdown(
+        '<a href="https://www.linkedin.com/in/ayesha-khalid-ab9a971bb/" target="_blank" class="cta-link">Learn More</a>'
+        '<a href="#about-me" class="cta-link">About Me ↓</a>',
+        unsafe_allow_html=True
+    )
 
 
 # --- ABOUT ME SECTION ---
@@ -221,7 +228,7 @@ st.markdown("""
         <strong>SEO, AEO, and GEO content</strong>, and as a published writer in anthologies and newsletters, 
         I bring a storyteller's eye to every strategy.
     </p>
-    <a href="#contact-me" class="cta-link">Work with Me</a>
+    <a href="https://www.linkedin.com/services/page/31484b3463182b3957/?viewAsBuyer=true" target="_blank" class="cta-link">Work with Me</a>
 </div>
 """, unsafe_allow_html=True)
 
@@ -240,10 +247,9 @@ services = [
     ("✅", "Proofreading"),
 ]
 
-# Render 4x2 grid
 for row_idx in range(0, len(services), 4):
     cols = st.columns(4, gap="medium")
-    for col_idx, (icon, title) in enumerate(services[row_idx:row_idx+4]):
+    for col_idx, (icon, title) in enumerate(services[row_idx:row_idx + 4]):
         with cols[col_idx]:
             st.markdown(f"""
                 <div class="service-card">
@@ -254,24 +260,174 @@ for row_idx in range(0, len(services), 4):
     st.markdown("<div style='height: 1rem;'></div>", unsafe_allow_html=True)
 
 
-# --- CLIENTS SECTION ---
-st.markdown("<h2 style='text-align: center; font-size: 2.4rem; margin: 2.5rem 0 1.5rem 0;'>Clients</h2>", unsafe_allow_html=True)
+# --- A LITTLE OF WHAT I DO SECTION ---
+st.markdown("<h2 style='text-align: center; font-size: 2.4rem; margin: 2.5rem 0 1.5rem 0;'>A Little of What I Do</h2>", unsafe_allow_html=True)
 
-clients = [
-    "Fleure Beauty",
-    "Great Nature Spa & Salon",
-    "Tressande"
-]
+tab_web, tab_social, tab_gmb = st.tabs([
+    "🌐 Web Content Portfolio",
+    "📱 Social Media Content",
+    "📍 Google My Business Posts"
+])
 
-c_cols = st.columns(3, gap="medium")
-for idx, client in enumerate(clients):
-    with c_cols[idx]:
-        st.markdown(f'<div class="client-card">{client}</div>', unsafe_allow_html=True)
+with tab_web:
+    web_works = [
+        {
+            "brand": "Music Box",
+            "industry": "Hospitality Industry",
+            "summary": "SEO articles spotlighting corporate event spaces and special event venues in Hayes.",
+            "links": [
+                ("Corporate Event Venues Near Hayes", "https://themusicboxhayes.co.uk/corporate-event-venues-hayes/"),
+                ("Best Venues to Book in Hayes", "https://themusicboxhayes.co.uk/best-event-venues-hayes/"),
+            ]
+        },
+        {
+            "brand": "Rewind",
+            "industry": "Non-Profit Organization",
+            "summary": "Editorial observance features covering International Day of Happiness and World Press Freedom Day.",
+            "links": [
+                ("International Day of Happiness (2025)", "https://rewindbetter.org/2025/03/04/international-day-of-happiness-20th-march-2025/"),
+                ("World Press Freedom Day (2026)", "https://rewindbetter.org/2026/04/25/world-press-freedom-day-3rd-may-2026/"),
+            ]
+        },
+        {
+            "brand": "Azentra Technologies",
+            "industry": "Digital Services Industry",
+            "summary": "Thought-leadership posts on UX/UI design impact and everyday workplace AI automation.",
+            "links": [
+                ("UX/UI Design for Businesses", "https://azentratech.com/ux-ui-design-for-businesses/"),
+                ("AI Automation in Everyday Work (2026)", "https://azentratech.com/ai-automation-impact/"),
+            ]
+        },
+        {
+            "brand": "TRK Finance",
+            "industry": "Finance Industry",
+            "summary": "Business finance guides comparing asset finance considerations and UK secured vs. unsecured loans.",
+            "links": [
+                ("Choosing Asset Finance", "https://trkfinance.uk/asset-finance-considerations/"),
+                ("Secured vs. Unsecured Loans (UK)", "https://trkfinance.uk/secured-vs-unsecured-loans/"),
+            ]
+        },
+        {
+            "brand": "Stock Market Mentor",
+            "industry": "Ed-Tech Industry",
+            "summary": "Career and trading guides covering stock market roles in India and trading strategies.",
+            "links": [
+                ("Stock Market Career in India (2026)", "https://stockmarketmentor.in/stock-market-course/stock-market-career-in-india-2026/"),
+                ("Building a Second Income via Trading", "https://stockmarketmentor.in/trading/second-income-from-trading-in-noida/"),
+            ]
+        },
+        {
+            "brand": "Renolet",
+            "industry": "Construction Industry",
+            "summary": "Buying guides for tilt-and-turn uPVC and architectural aluminium windows in Bangalore.",
+            "links": [
+                ("Tilt & Turn uPVC Windows Guide", "https://renolet.com/tilt-and-turn-upvc-windows-bangalore"),
+                ("Best Aluminium Windows in Bangalore", "https://renolet.com/best-aluminium-windows-bangalore"),
+            ]
+        },
+        {
+            "brand": "Vaayu",
+            "industry": "AI & Technology Industry",
+            "summary": "Articles exploring global EV demand trends and AI co-workers vs. legacy enterprise tools.",
+            "links": [
+                ("Global EV Demand Outlook", "https://www.vaayushop.com/blog/iran-war-are-you-ready-as-global-ev-demand-may-surge/"),
+                ("Vaayu AI Co-workers vs. Salesforce", "https://www.vaayushop.com/blog/vaayu-ai-co-workers-a-better-alternative-to-salesforce-agentforce/"),
+            ]
+        },
+        {
+            "brand": "Armadillo Coffee Roasters",
+            "industry": "Food & Beverages Industry",
+            "summary": "Specialty coffee articles on online roasted beans in Texas, Austin roasters, and cafe wholesale.",
+            "links": [
+                ("Roasted Coffee Beans Online in Texas", "https://armadilloroasters.com/blog/buy-fresh-roasted-coffee-beans-online-in-texas/"),
+                ("Specialty Coffee Roasters in Austin", "https://armadilloroasters.com/blog/specialty-coffee-roasters-in-texas-what-sets-austin-apart/"),
+                ("Wholesale Coffee for Cafes & Restaurants", "https://armadilloroasters.com/blog/wholesale-coffee-solutions-austin-cafes-restaurants/"),
+            ]
+        },
+        {
+            "brand": "T-Shirt Engineers",
+            "industry": "Printing & Signage Industry",
+            "summary": "B2B guides on custom sublimated uniforms and event signage checklists in Nebraska.",
+            "links": [
+                ("Custom Sublimated Uniforms (Nebraska)", "https://tshirteng.net/blog/custom-sublimated-uniforms-nebraska/"),
+                ("Event Signage Checklist", "https://tshirteng.net/blog/event-signage-checklist-for-nebraska-organizers-what-to-order-from-t-shirt-engineers/"),
+            ]
+        },
+    ]
+
+    for i in range(0, len(web_works), 3):
+        cols = st.columns(3, gap="medium")
+        for j, item in enumerate(web_works[i:i + 3]):
+            with cols[j]:
+                links_html = "".join(
+                    f'<a href="{url}" target="_blank" class="sample-link">↗ {label}</a><br>'
+                    for label, url in item["links"]
+                )
+                st.markdown(f"""
+                    <div class="work-card">
+                        <div class="work-industry">{item["industry"]}</div>
+                        <div class="work-brand">{item["brand"]}</div>
+                        <p style="font-size: 0.98rem; color: #3D1E16;">{item["summary"]}</p>
+                        {links_html}
+                    </div>
+                """, unsafe_allow_html=True)
+
+with tab_social:
+    social_works = [
+        ("Pind Punjabi Dhaba (@pindpunjabidhaba)", "Food Service Industry", "Instagram captions and creatives promoting Punjabi delicacies, Chef's Specials, Pohela Boishakh, Eid, and midnight delivery."),
+        ("Hello Australia Migration (@helloaustraliamigration)", "Legal & Immigration Services", "Educational social campaigns covering student visa checklists, academic alliances, scholarships, UK study benefits, and visa tips."),
+        ("Decor Helm (@decor_helm)", "Home Decor & Interior Lifestyle", "Instagram copy and visuals for handcrafted decor, planters, festive campaigns, seasonal collections, and lifestyle styling."),
+        ("The Finishing Touch (@thefinishingtouchkol)", "Design, Construction & Landscaping", "Social posts highlighting landscape gardens, hardscaping, Garden Studio launch events, Rabindra Jayanti, Holi, and planter offers."),
+        ("Kyomi Furnishings (@kyomi.furnishings)", "Textile & Home Furnishings", "Product storytelling for cotton cambric dohars, comforters, printed cushion covers, sustainable bedding, and bedroom decor."),
+        ("St. Francis International (@francisinternational_kolkata)", "Education Sector", "School social media posts for Children's Day, Bhai Dooj, toddler safety, kids' yoga, parent engagement, admissions, and Founder's Day."),
+    ]
+    for i in range(0, len(social_works), 3):
+        cols = st.columns(3, gap="medium")
+        for j, (brand, industry, desc) in enumerate(social_works[i:i + 3]):
+            with cols[j]:
+                st.markdown(f"""
+                    <div class="work-card">
+                        <div class="work-industry">{industry}</div>
+                        <div class="work-brand">{brand}</div>
+                        <p style="font-size: 0.98rem; color: #3D1E16;">{desc}</p>
+                    </div>
+                """, unsafe_allow_html=True)
+
+with tab_gmb:
+    gmb_works = [
+        ("The Finishing Touch (Kolkata)", "Local Search & GMB Updates", "Local SEO posts covering artificial plants, pergola design, and ceramic pots with direct call CTAs."),
+        ("Pind Punjabi Dhaba (Kolkata)", "Local Search & GMB Updates", "Promotional GMB updates for Punjabi thalis, online ordering, and late-night/midnight food delivery."),
+        ("Thinksurf Media (Kolkata)", "Local Search & GMB Updates", "Service-focused local updates highlighting website development and digital growth solutions."),
+    ]
+    g_cols = st.columns(3, gap="medium")
+    for idx, (brand, industry, desc) in enumerate(gmb_works):
+        with g_cols[idx]:
+            st.markdown(f"""
+                <div class="work-card">
+                    <div class="work-industry">{industry}</div>
+                    <div class="work-brand">{brand}</div>
+                    <p style="font-size: 0.98rem; color: #3D1E16;">{desc}</p>
+                </div>
+            """, unsafe_allow_html=True)
+
+
+# --- MY PUBLICATIONS SECTION ---
+st.markdown("""
+<div class="peach-banner" style="text-align: center;">
+    <h2 style="font-size: 2.3rem; margin-bottom: 0.75rem;">My Publications</h2>
+    <p style="font-size: 1.15rem; line-height: 1.7; color: #3D1E16; max-width: 720px; margin: 0 auto 1.25rem auto;">
+        Explore my published writing across anthologies, journals, and newsletters.
+    </p>
+    <a href="https://drive.google.com/drive/folders/1_0uK42wO8PBcuN3sUxsHDjNP7XCe75q8" target="_blank" class="cta-link">
+        View My Publications Folder ↗
+    </a>
+</div>
+""", unsafe_allow_html=True)
 
 
 # --- CONTACT & FREE PROPOSAL SECTION ---
 st.markdown('<div id="contact-me"></div>', unsafe_allow_html=True)
-st.markdown("<div style='height: 2rem;'></div>", unsafe_allow_html=True)
+st.markdown("<div style='height: 1.5rem;'></div>", unsafe_allow_html=True)
 
 contact_col1, contact_col2 = st.columns([1, 1.2], gap="large")
 
